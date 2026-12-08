@@ -154,9 +154,9 @@ export default function App() {
         {route.portfolio === 'maximilian' ? (
           <>
             <MaximilianHero theme={theme} navigateToSection={navigateToSection} />
+            <MaximilianProjects theme={theme} />
             <MaximilianAbout theme={theme} />
             <MaximilianInterests theme={theme} />
-            <MaximilianProjects theme={theme} />
             <MaximilianContact theme={theme} />
           </>
         ) : (

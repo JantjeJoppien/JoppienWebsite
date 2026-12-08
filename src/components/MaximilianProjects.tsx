@@ -13,6 +13,13 @@ import ReactiveBorder from "./ReactiveBorder.tsx";
 
 const projects = [
   {
+    emoji: '💡',
+    title: 'idea',
+    desc: 'Eine Web-App mit Laravel, die nach der Anmeldung eine Übersicht und Detailseiten für Ideen bietet.',
+    tags: ['Laravel', 'PHP'],
+    repo: 'https://github.com/mvxsvchs/idea',
+  },
+  {
     emoji: '🧠',
     title: 'QuizBuster',
     desc: 'Ein Quiz-Spiel für schnelle Wissensduelle. Ich habe an der React- und TypeScript-Frontend-Struktur gearbeitet' +

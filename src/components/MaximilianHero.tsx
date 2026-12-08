@@ -55,13 +55,12 @@ export default function MaximilianHero({ theme, navigateToSection }: { theme: Th
           maxWidth: 520,
           marginBottom: 48,
         }}>
-          Ich bin Entwickler und leidenschaftlicher Gamer.
-          Auf dieser Seite erfährst du ein bisschen mehr über mich, meine
-          Projekte und was mich antreibt.
+          Ich entwickle Web- und Android-Apps, vom Quiz für schnelle Wissensduelle
+          bis zur Sticker-Sammlung fürs Smartphone.
         </p>
 
         <div className="hero-actions reveal-up reveal-delay-1" data-reveal style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-          <a href={getPortfolioPath('maximilian', 'about')} onClick={(event) => handleSectionClick(event, 'about')} className="button-link button-link--primary" style={{
+          <a href={getPortfolioPath('maximilian', 'projects')} onClick={(event) => handleSectionClick(event, 'projects')} className="button-link button-link--primary" style={{
             padding: '13px 30px',
             backgroundColor: theme.accent,
             color: '#fff',
@@ -69,7 +68,7 @@ export default function MaximilianHero({ theme, navigateToSection }: { theme: Th
             fontSize: 15,
             borderRadius: 4,
           }}>
-            Mehr erfahren
+            Projekte ansehen
           </a>
           <a href={getPortfolioPath('maximilian', 'contact')} onClick={(event) => handleSectionClick(event, 'contact')} className="button-link button-link--secondary" style={{
             padding: '13px 30px',

@@ -27,6 +27,8 @@ const sectionLabels: Record<SectionKey, string> = {
   contact: 'Kontakt',
 }
 
+const maximilianSectionOrder: readonly SectionKey[] = ['home', 'projects', 'about', 'interests', 'contact']
+
 export default function Navbar({ theme, toggleDark, navigateToPortfolio, navigateToSection, route }: Props) {
   function handlePortfolioClick(event: React.MouseEvent<HTMLAnchorElement>, portfolio: PortfolioSlug) {
     if (
@@ -87,7 +89,7 @@ export default function Navbar({ theme, toggleDark, navigateToPortfolio, navigat
 
       <div className="site-navbar__links" style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
         {isPortfolio ? (
-          sectionOrder.map((section) => (
+          (currentPortfolio === 'maximilian' ? maximilianSectionOrder : sectionOrder).map((section) => (
             <a
               key={section}
               href={getPortfolioPath(currentPortfolio, section)}
