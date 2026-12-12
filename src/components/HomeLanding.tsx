@@ -58,7 +58,7 @@ export default function HomeLanding({ dark, toggleDark, navigateToPortfolio }: {
       <main id="main-content" tabIndex={-1}>
         <section className="maxi-shell maxi-hero joppien-home-hero" aria-labelledby="joppien-home-title">
           <div>
-            <p className="maxi-kicker"><span className="maxi-pip" /> JOPPIEN.DE <span className="maxi-kicker-divider" /> UNSER ZUHAUSE IM WEB</p>
+            <p className="maxi-kicker"><span className="maxi-pip" /> JOPPIEN.DEV</p>
             <h1 id="joppien-home-title">Zwei Menschen.<br />Drei Hunde<span>.</span></h1>
             <p className="maxi-lead">Wir sind Jantje und Maximilian. Hier findest du unsere Portfolios, eigene Projekte und die drei Hunde, die bei uns den Ton angeben.</p>
             <div className="maxi-actions"><a className="maxi-button maxi-button--primary" href="#profile">Profile ansehen <span aria-hidden="true">↓</span></a></div>
