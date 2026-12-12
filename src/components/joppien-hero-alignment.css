@@ -1,9 +1,15 @@
 .maxi-page .maxi-site-hero.maxi-hero {
+  --joppien-copy-offset: clamp(8px, calc(5.5vw - 50px), 28px);
   grid-template-columns: minmax(0, 1fr) minmax(0, min(39%, 445px));
   min-height: clamp(530px, 49vw, 665px);
   gap: clamp(24px, 4vw, 58px);
   padding-block: clamp(34px, 5vw, 64px);
 }
+.maxi-page .maxi-site-hero > div {
+  align-self: start;
+  margin-block-start: var(--joppien-copy-offset);
+}
+.maxi-page .maxi-site-hero > .joppien-home-photo .joppien-pair-photo { object-position: center; }
 .maxi-page .maxi-site-hero > .maxi-portrait {
   width: 100%;
   max-width: 445px;
@@ -11,9 +17,11 @@
 }
 .maxi-page .maxi-site-hero > .maxi-portrait .maxi-portrait-inner { aspect-ratio: 1 / 1.10; }
 .maxi-page .maxi-site-hero > .maxi-portrait img { object-position: center 14%; }
+.maxi-page .maxi-site-hero > .maxi-portrait figcaption { min-block-size: 61px; align-items: center; }
 @media (max-width: 750px) {
   .maxi-page .maxi-site-hero.maxi-hero {
     --joppien-copy-row: 382px;
+    --joppien-copy-offset: 4px;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(var(--joppien-copy-row), auto) auto;
     min-height: calc(var(--joppien-copy-row) + 138px + min(445px, calc(100vw - 40px)) * 1.12);

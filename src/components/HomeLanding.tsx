@@ -44,7 +44,9 @@ export default function HomeLanding({ dark, toggleDark, navigate }: {
             <div className="maxi-actions"><a className="maxi-button maxi-button--primary" href="#profile">Profile ansehen <span aria-hidden="true">↓</span></a></div>
           </div>
           <figure className="maxi-portrait joppien-home-photo">
-            <img className="joppien-pair-photo" src={pairPhoto} alt="Jantje und Maxi als Paar vor einem fliederfarbenen Hintergrund" width="1254" height="1254" fetchPriority="high" />
+            <div className="maxi-portrait-inner">
+              <img className="joppien-pair-photo" src={pairPhoto} alt="Jantje und Maxi als Paar vor einem fliederfarbenen Hintergrund" width="1254" height="1254" fetchPriority="high" />
+            </div>
             <figcaption className="joppien-home-count">
               <span className="joppien-home-number">{days.toLocaleString('de-DE')}</span>
               <span className="joppien-home-count-label"><strong>Tage verheiratet</strong><time dateTime="2025-05-05">Seit dem 5. Mai 2025</time></span>

@@ -1,105 +1,55 @@
-# Maximilian Joppien
+# Joppien.dev
 
-Persönliche Portfolio-Website von Maximilian Joppien, gebaut mit React, TypeScript und Vite.
+Gemeinsame Website von Jantje und Maximilian Joppien: eine Startseite für die Familie und zwei persönliche Portfolios. Das Projekt ist eine statische Single-Page-App mit React, TypeScript und Vite.
 
-## Überblick
+## Seiten
 
-Die Website dient als persönliche Portfolio-Seite mit Fokus auf:
+| Pfad | Inhalt |
+| --- | --- |
+| `/` | Vorstellung, Paarfoto mit Tageszähler, Links zu den Portfolios und die drei Hunde |
+| `/jantje/` | Berufserfahrung, Studium, Projekte und Kontakt von Jantje |
+| `/maximilian/` | Berufserfahrung, Kenntnisse, Interessen, Projekte und Kontakt von Maximilian |
+| `/impressum` · `/datenschutz` · `/cookies` | Rechtliche Seiten mit gemeinsamer Navigation |
 
-- kurze Vorstellung
-- Interessen
-- ausgewählte Projekte
-- Kontaktmöglichkeiten
+Die Profilabschnitte haben eigene URLs, z. B. `/jantje/about` und `/maximilian/projects`. `/main` öffnet weiterhin die Startseite.
 
-Optisch unterstützt die Seite Light Mode und Dark Mode mit einer Farbwelt auf Basis von Crimson und Nights.
+## Lokal starten
 
-## Tech-Stack
-
-- React 19
-- TypeScript
-- Vite
-- ESLint
-- Tailwind CSS
-
-## Lokale Entwicklung
-
-Voraussetzungen:
-
-- Node.js 20+ empfohlen
-- npm
-
-Projekt starten:
+Voraussetzung ist Node.js **22.12 oder neuer** (empfohlen), alternativ **20.19.x oder neuer innerhalb der 20er-Reihe**, sowie npm. Das entspricht den Anforderungen von Vite 8.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Die Entwicklungsumgebung läuft anschließend standardmäßig über Vite lokal im Browser.
+Die lokale Adresse steht im Terminal. Falls nach einer Node.js-Installation unter Windows `npm` noch nicht gefunden wird, WebStorm bzw. PowerShell einmal neu starten.
 
-## Verfügbare Skripte
+| Befehl | Ergebnis |
+| --- | --- |
+| `npm run dev` | Entwicklungsserver mit sofort aktualisierter Vorschau |
+| `npm run lint` | ESLint-Prüfung |
+| `npm run build` | TypeScript-Prüfung und Produktions-Build in `dist/` |
+| `npm run preview` | Lokale Vorschau des letzten Produktions-Builds |
 
-```bash
-npm run dev
-```
+## Aufbau und Gestaltung
 
-Startet den lokalen Entwicklungsserver.
+- [App.tsx](./src/App.tsx) rendert die Seiten und verwaltet den Hell-/Dunkelmodus während der Navigation. [siteRouting.ts](./src/siteRouting.ts) definiert die Seiten und Abschnittslinks.
+- In [src/components/](./src/components/) liegen Startseite, Portfolios, rechtliche Seiten und der gemeinsame Rahmen aus Navigation und Footer für Startseite und rechtliche Seiten.
+- Die Startseite und die rechtlichen Seiten nutzen eine Indigo-/Porzellan-Palette, Jantjes Profil Blaubeere und Flieder, Maximilians Profil Graphit und Mint. Die drei Hero-Bereiche teilen sich ein responsives Raster für Textbeginn und Bildformat.
+- Die verwendeten Fotos liegen als WebP in [src/assets/](./src/assets/). Globale Styles und Abstände für iPhone-Bildschirmränder liegen in [src/index.css](./src/index.css) und den jeweiligen Komponenten-Stylesheets.
 
-```bash
-npm run build
-```
-
-Erstellt den Production-Build im Ordner `dist/`.
-
-```bash
-npm run preview
-```
-
-Startet eine lokale Vorschau des Production-Builds.
+## Vor dem Veröffentlichen
 
 ```bash
 npm run lint
+npm run build
+npm run preview
 ```
 
-Prüft den Code mit ESLint.
-
-## Projektstruktur
-
-```text
-src/
-  components/   Wiederverwendbare UI-Bausteine
-  App.tsx       App-Layout und Theme-Logik
-  main.tsx      Einstiegspunkt der Anwendung
-  index.css     Globale Styles
-public/         Statische Dateien
-```
-
-## Design
-
-Die Website unterstützt Light Mode und Dark Mode. Die aktuelle Farbwelt basiert auf:
-
-- Crimson: `#D7263D`
-- Nights: `#02182B`
+In der Vorschau die Startseite, beide Portfolios und die drei rechtlichen Seiten öffnen. Auf schmalem und breitem Bildschirm Bildgrößen und Navigation prüfen, einmal das Farbschema wechseln und einen Profilabschnitt direkt per URL neu laden.
 
 ## Deployment
 
-Das Repository enthält bereits eine einfache Deployment-Struktur:
+Das [Dockerfile](./Dockerfile) baut die App mit Node.js und liefert `dist/` über Nginx aus. Die [Nginx-Konfiguration](./nginx.conf) leitet Seitenaufrufe ohne passende statische Datei an `index.html` weiter, damit ein Neuladen von Unterseiten funktioniert.
 
-- [Dockerfile](./Dockerfile) für ein Nginx-basiertes Container-Setup
-- [deploy.yml](./.github/workflows/deploy.yml) für automatisches Deployment über GitHub Actions
-
-Der Workflow wird bei einem Push auf `main` ausgeführt und verbindet sich per SSH mit dem Server. Dort werden anschließend `git pull`, `docker compose up -d --build` und ein Docker-Image-Cleanup ausgeführt.
-
-Wenn du deployen willst, sollten diese GitHub Secrets gesetzt sein:
-
-- `SERVER_IP_ADDRESS`
-- `SERVER_USER`
-- `SERVER_SSH_KEY`
-
-## Empfehlung vor dem Commit
-
-Vor jedem Commit mindestens einmal ausführen:
-
-```bash
-npm run build
-```
+Ein Push auf `main` startet das [Deployment per GitHub Actions](./.github/workflows/deploy.yml). Der Workflow aktualisiert den Checkout auf dem Server per SSH, baut und startet den Docker-Compose-Dienst neu und räumt nicht mehr referenzierte Zwischen-Images auf. Für die SSH-Verbindung nutzt er die GitHub Actions Secrets `SERVER_IP_ADDRESS`, `SERVER_USER` und `SERVER_SSH_KEY`. Die Werte gehören nicht ins Repository.
