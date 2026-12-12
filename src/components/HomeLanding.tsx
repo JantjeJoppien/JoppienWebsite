@@ -1,9 +1,9 @@
 import { useEffect, useState, type MouseEvent } from "react"
 import { getPortfolioPath, type PortfolioSlug } from "../siteRouting.ts"
-import photo from "../assets/JantjeMaxi.JPEG"
-import happy from "../assets/Happy.JPEG"
-import luna from "../assets/Luna.jpg"
-import odin from "../assets/Odin.jpg"
+import photo from "../assets/JantjeMaxi-Startseite.webp"
+import happy from "../assets/Happy-Startseite.webp"
+import luna from "../assets/Luna-Startseite.webp"
+import odin from "../assets/Odin-Startseite.webp"
 import "./joppien-home.css"
 
 const profiles = [
@@ -64,7 +64,7 @@ export default function HomeLanding({ dark, toggleDark, navigateToPortfolio }: {
             <div className="maxi-actions"><a className="maxi-button maxi-button--primary" href="#profile">Profile ansehen <span aria-hidden="true">↓</span></a></div>
           </div>
           <figure className="maxi-portrait joppien-home-photo">
-            <img src={photo} alt="Jantje und Maximilian zusammen" fetchPriority="high" />
+            <img src={photo} alt="Illustration von Maxi und Jantje" width="1200" height="900" fetchPriority="high" />
             <figcaption className="joppien-home-count">
               <span className="joppien-home-number">{days.toLocaleString('de-DE')}</span>
               <span className="joppien-home-count-label"><strong>Tage verheiratet</strong><time dateTime="2025-05-05">Seit dem 5. Mai 2025</time></span>
@@ -89,7 +89,7 @@ export default function HomeLanding({ dark, toggleDark, navigateToPortfolio }: {
           <div className="maxi-section-head"><div><p className="maxi-kicker maxi-index">02 / FAMILIE</p><h2 id="joppien-dogs-title">Das Rudel<span>.</span></h2></div></div>
           <div className="joppien-dog-grid">
             {dogs.map((dog) => <article className="joppien-dog-card" key={dog.name}>
-              <img src={dog.image} alt={dog.name} loading="lazy" decoding="async" />
+              <img src={dog.image} alt={dog.name} width="1200" height="800" loading="lazy" decoding="async" />
               <div><h3>{dog.name}</h3><p>{dog.text}</p></div>
             </article>)}
           </div>
