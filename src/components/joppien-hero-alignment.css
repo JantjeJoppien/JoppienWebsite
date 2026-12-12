@@ -1,0 +1,31 @@
+.maxi-page .maxi-site-hero.maxi-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(39%, 445px));
+  min-height: clamp(530px, 49vw, 665px);
+  gap: clamp(24px, 4vw, 58px);
+  padding-block: clamp(34px, 5vw, 64px);
+}
+.maxi-page .maxi-site-hero > .maxi-portrait {
+  width: 100%;
+  max-width: 445px;
+  min-height: 0;
+}
+.maxi-page .maxi-site-hero > .maxi-portrait .maxi-portrait-inner { aspect-ratio: 1 / 1.10; }
+.maxi-page .maxi-site-hero > .maxi-portrait img { object-position: center 14%; }
+@media (max-width: 750px) {
+  .maxi-page .maxi-site-hero.maxi-hero {
+    --joppien-copy-row: 382px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(var(--joppien-copy-row), auto) auto;
+    min-height: calc(var(--joppien-copy-row) + 138px + min(445px, calc(100vw - 40px)) * 1.12);
+    align-content: start;
+    gap: 24px;
+    padding-block: 36px 40px;
+  }
+  .maxi-page .maxi-site-hero > .maxi-portrait { width: min(100%, 445px); }
+  .maxi-page .maxi-site-hero > .maxi-portrait .maxi-portrait-inner { aspect-ratio: 1 / 1.12; }
+  .maxi-site-hero .maxi-lead { font-size: 15px; line-height: 1.6; }
+  .maxi-site-hero .maxi-actions .maxi-button { min-height: 44px; padding: 8px 10px; font-size: 13px; gap: 6px; }
+}
+@media (max-width: 550px) {
+  .maxi-page .maxi-site-hero.maxi-hero { --joppien-copy-row: clamp(352px, max(calc(576px - 55vw), calc(125px + 47vw)), 410px); }
+}

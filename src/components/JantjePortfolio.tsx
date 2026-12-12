@@ -63,7 +63,7 @@ export default function JantjePortfolio({ dark, toggleDark, section, navigateToS
       </header>
 
       <main id="main-content" tabIndex={-1}>
-        <section className="maxi-shell maxi-hero jantje-hero" aria-labelledby="jantje-title">
+        <section className="maxi-shell maxi-hero maxi-site-hero jantje-hero" aria-labelledby="jantje-title">
           <div>
             <p className="maxi-kicker"><span className="maxi-pip" /> PERSÖNLICHE SEITE</p>
             <h1 id="jantje-title">Jantje<br />Joppien<span>.</span></h1>

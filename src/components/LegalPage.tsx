@@ -1,15 +1,6 @@
-import type { LegalSlug } from "../siteRouting.ts";
-
-interface Theme {
-  dark: boolean
-  bg: string
-  surface: string
-  border: string
-  text: string
-  muted: string
-  accent: string
-  accentLight: string
-}
+import { legalSlugs, type AppRoute, type LegalSlug } from '../siteRouting'
+import JoppienShell, { JoppienLink } from './JoppienShell'
+import './joppien-legal.css'
 
 const legalContent: Record<LegalSlug, {
   title: string
@@ -135,53 +126,45 @@ const legalContent: Record<LegalSlug, {
   },
 }
 
-export default function LegalPage({
-  theme,
-  page,
-}: {
-  theme: Theme
+const pages: Record<LegalSlug, string> = { impressum: 'Impressum', datenschutz: 'Datenschutz', cookies: 'Cookies' }
+
+export default function LegalPage({ dark, toggleDark, page, navigate }: {
+  dark: boolean
+  toggleDark: () => void
   page: LegalSlug
+  navigate: (route: AppRoute) => void
 }) {
   const content = legalContent[page]
 
   return (
-    <section className="legal-page">
-      <div
-        className="legal-page__card"
-        style={{
-          border: '1px solid ' + theme.border,
-          background: theme.dark ? 'rgba(11, 37, 61, 0.76)' : 'rgba(255, 255, 255, 0.84)',
-          boxShadow: theme.dark ? '0 24px 60px rgba(0, 0, 0, 0.24)' : '0 24px 60px rgba(18, 53, 71, 0.10)',
-        }}
-      >
-        <p className="legal-page__eyebrow" style={{ color: theme.accent }}>
-          Rechtliches
-        </p>
-        <h1 className="legal-page__title" style={{ color: theme.text }}>
-          {content.title}
-        </h1>
-        <p className="legal-page__intro" style={{ color: theme.muted }}>
-          {content.intro}
-        </p>
-
-        <div className="legal-page__sections">
+    <JoppienShell dark={dark} toggleDark={toggleDark} navigate={navigate} activeLegal={page}>
+      <article className="maxi-shell joppien-legal-article" aria-labelledby="joppien-legal-title">
+        <header className="joppien-legal-heading">
+          <p className="maxi-kicker maxi-index">JOPPIEN.DEV / RECHTLICHES</p>
+          <h1 id="joppien-legal-title">{content.title}</h1>
+          <p className="maxi-lead">{content.intro}</p>
+          <nav className="joppien-legal-pages" aria-label="Rechtliche Seiten">
+            {legalSlugs.map((slug) => <JoppienLink key={slug} to={{ kind: 'legal', page: slug }} navigate={navigate} aria-current={slug === page ? 'page' : undefined}>{pages[slug]}</JoppienLink>)}
+          </nav>
+        </header>
+        <div className="joppien-legal-sections">
           {content.sections.map((section) => (
-            <section key={section.heading} className="legal-page__section">
-              <h2 style={{ color: theme.text }}>{section.heading}</h2>
-                {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph} style={{ color: theme.muted }}>
-                    {paragraph.split('\n').map((line, index, array) => (
-                      <span key={`${paragraph}-${index}`}>
-                        {line}
-                        {index < array.length - 1 && <br />}
-                      </span>
-                    ))}
-                  </p>
-                ))}
-              </section>
-            ))}
+            <section key={section.heading} className="joppien-legal-section">
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>
+                  {paragraph.split('\n').map((line, index, array) => (
+                    <span key={index}>
+                      {line}
+                      {index < array.length - 1 && <br />}
+                    </span>
+                  ))}
+                </p>
+              ))}
+            </section>
+          ))}
         </div>
-      </div>
-    </section>
+      </article>
+    </JoppienShell>
   )
 }

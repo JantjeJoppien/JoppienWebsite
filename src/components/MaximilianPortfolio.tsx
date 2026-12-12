@@ -130,12 +130,12 @@ export default function MaximilianPortfolio({ dark, toggleDark, section, navigat
       </header>
 
       <main id="main-content" tabIndex={-1}>
-        <section className="maxi-shell maxi-hero" aria-labelledby="maxi-title">
+        <section className="maxi-shell maxi-hero maxi-site-hero" aria-labelledby="maxi-title">
           <div className="maxi-hero-copy">
             <p className="maxi-kicker"><span className="maxi-pip" /> PORTFOLIO <span className="maxi-kicker-divider" /> ERKELENZ, DE</p>
             <h1 id="maxi-title">Maximilian<br />Joppien<span>.</span></h1>
             <p className="maxi-role">Technical Solutions Engineer</p>
-            <p className="maxi-lead">Bei der Consurio AG entwickle ich Frontends und Schnittstellen für Dialfire. Ich kläre Kundenanforderungen, setze sie um und helfe weiter, wenn es im Betrieb hakt.</p>
+            <p className="maxi-lead">Bei der consurio AG entwickle ich Frontends und Schnittstellen für Dialfire. Ich kläre Kundenanforderungen, setze sie um und helfe weiter, wenn es im Betrieb hakt.</p>
             <div className="maxi-actions">
               <a className="maxi-button maxi-button--primary" href={getPortfolioPath('maximilian', 'projects')} onClick={(event) => go(event, 'projects')}>Projekte ansehen <Icon name="arrow" /></a>
               <a className="maxi-button maxi-button--text" href={getPortfolioPath('maximilian', 'contact')} onClick={(event) => go(event, 'contact')}>Kontakt <Icon name="external" /></a>

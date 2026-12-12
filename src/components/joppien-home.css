@@ -43,10 +43,10 @@
 .joppien-profile-grid, .joppien-dog-grid { display: grid; gap: 16px; }
 .joppien-profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .joppien-profile-card { --joppien-card-accent: var(--maxi-accent); display: flex; flex-direction: column; align-items: start; border: 1px solid var(--maxi-line); border-top: 2px solid var(--joppien-card-accent); border-radius: 11px; background: var(--maxi-panel); padding: clamp(17px, 3vw, 30px); min-height: 185px; }
-.joppien-profile-card--jantje { --joppien-card-accent: #d8c2f0; }
-.joppien-profile-card--maximilian { --joppien-card-accent: #d2e4f0; }
+.joppien-profile-card--jantje { --joppien-card-accent: #e3c6ff; }
+.joppien-profile-card--maximilian { --joppien-card-accent: #a1dfca; }
 .joppien-home[data-theme="light"] .joppien-profile-card--jantje { --joppien-card-accent: #705294; }
-.joppien-home[data-theme="light"] .joppien-profile-card--maximilian { --joppien-card-accent: #294d67; }
+.joppien-home[data-theme="light"] .joppien-profile-card--maximilian { --joppien-card-accent: #21634f; }
 .joppien-profile-card:hover { border-color: var(--joppien-card-accent); background: var(--maxi-hover); }
 .joppien-profile-card h3, .joppien-dog-card h3 { margin-block: 4px 7px; color: var(--maxi-fg); font-size: clamp(23px, 3vw, 34px); font-weight: 800; letter-spacing: -.045em; }
 .joppien-profile-card > p, .joppien-dog-card p { color: var(--maxi-muted); font-size: 15px; line-height: 1.6; }
