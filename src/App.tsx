@@ -2,11 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import HomeLanding from "./components/HomeLanding.tsx";
 import Navbar from "./components/Navbar.tsx";
-import MaximilianHero from "./components/MaximilianHero.tsx";
-import MaximilianAbout from "./components/MaximilianAbout.tsx";
-import MaximilianInterests from "./components/MaximilianInterests.tsx";
-import MaximilianProjects from "./components/MaximilianProjects.tsx";
-import MaximilianContact from "./components/MaximilianContact.tsx";
+import MaximilianPortfolio from "./components/MaximilianPortfolio.tsx";
 import JantjeHero from "./components/JantjeHero.tsx";
 import JantjeAbout from "./components/JantjeAbout.tsx";
 import JantjeInterests from "./components/JantjeInterests.tsx";
@@ -67,7 +63,9 @@ export default function App() {
   }, [route])
 
   useEffect(() => {
-    const behavior = isFirstRouteSync.current ? 'auto' : 'smooth'
+    const reduceMotion = route.kind === 'portfolio' && route.portfolio === 'maximilian'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const behavior = isFirstRouteSync.current || reduceMotion ? 'instant' : 'smooth'
     isFirstRouteSync.current = false
 
     const frame = window.requestAnimationFrame(() => {
@@ -135,6 +133,15 @@ export default function App() {
   const activePortfolio = route.kind === 'portfolio' ? route.portfolio : 'maximilian'
   const navigateToSection = createSectionNavigator(activePortfolio)
 
+  if (route.kind === 'portfolio' && route.portfolio === 'maximilian') {
+    return <MaximilianPortfolio
+      dark={dark}
+      toggleDark={() => setDark((value) => !value)}
+      section={route.section}
+      navigateToSection={navigateToSection}
+    />
+  }
+
   const mainContent = (() => {
     if (route.kind === 'home') {
       return (
@@ -151,23 +158,11 @@ export default function App() {
 
     return (
       <>
-        {route.portfolio === 'maximilian' ? (
-          <>
-            <MaximilianHero theme={theme} navigateToSection={navigateToSection} />
-            <MaximilianProjects theme={theme} />
-            <MaximilianAbout theme={theme} />
-            <MaximilianInterests theme={theme} />
-            <MaximilianContact theme={theme} />
-          </>
-        ) : (
-          <>
-            <JantjeHero theme={theme} navigateToSection={navigateToSection} />
-            <JantjeAbout theme={theme} />
-            <JantjeInterests theme={theme} />
-            <JantjeProjects theme={theme} />
-            <JantjeContact theme={theme} />
-          </>
-        )}
+        <JantjeHero theme={theme} navigateToSection={navigateToSection} />
+        <JantjeAbout theme={theme} />
+        <JantjeInterests theme={theme} />
+        <JantjeProjects theme={theme} />
+        <JantjeContact theme={theme} />
       </>
     )
   })()
