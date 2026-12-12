@@ -3,11 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import HomeLanding from "./components/HomeLanding.tsx";
 import Navbar from "./components/Navbar.tsx";
 import MaximilianPortfolio from "./components/MaximilianPortfolio.tsx";
-import JantjeHero from "./components/JantjeHero.tsx";
-import JantjeAbout from "./components/JantjeAbout.tsx";
-import JantjeInterests from "./components/JantjeInterests.tsx";
-import JantjeProjects from "./components/JantjeProjects.tsx";
-import JantjeContact from "./components/JantjeContact.tsx";
+import JantjePortfolio from "./components/JantjePortfolio.tsx";
 import LegalPage from "./components/LegalPage.tsx";
 import SiteFooter from "./components/SiteFooter.tsx";
 import { getRouteFromPath, getRoutePath, type AppRoute, type PortfolioSlug, type SectionKey } from "./siteRouting.ts";
@@ -16,7 +12,6 @@ export default function App() {
   const [dark, setDark] = useState(true)
   const [route, setRoute] = useState<AppRoute>(() => getRouteFromPath(window.location.pathname))
   const isFirstRouteSync = useRef(true)
-  const isJantjePortfolio = route.kind === 'portfolio' && route.portfolio === 'jantje'
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -63,8 +58,7 @@ export default function App() {
   }, [route])
 
   useEffect(() => {
-    const reduceMotion = route.kind === 'portfolio' && route.portfolio === 'maximilian'
-      && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const behavior = isFirstRouteSync.current || reduceMotion ? 'instant' : 'smooth'
     isFirstRouteSync.current = false
 
@@ -100,18 +94,7 @@ export default function App() {
     }
   }
 
-  const theme = isJantjePortfolio
-    ? {
-        dark,
-        bg: dark ? '#38392f' : '#fefae0',
-        surface: dark ? '#45463a' : '#faedcd',
-        border: dark ? '#9ea285' : '#d4a373',
-        text: dark ? '#f5f0dc' : '#5f4a36',
-        muted: dark ? '#d8d6be' : '#8c6f52',
-        accent: dark ? '#c4a07a' : '#b9824d',
-        accentLight: dark ? 'rgba(196, 160, 122, 0.12)' : 'rgba(212, 163, 115, 0.18)',
-      }
-    : {
+  const theme = {
         dark,
         bg: dark ? '#02182B' : '#EAEBED',
         surface: dark ? '#0b253d' : '#F6F8F9',
@@ -122,12 +105,7 @@ export default function App() {
         accentLight: dark ? 'rgba(215, 38, 61, 0.20)' : 'rgba(0, 105, 137, 0.14)',
       }
 
-  const backgroundImage = isJantjePortfolio
-    ? dark
-      ? 'radial-gradient(circle at 14% 16%, rgba(196, 160, 122, 0.12), transparent 26%), radial-gradient(circle at 84% 14%, rgba(204, 213, 174, 0.08), transparent 30%), radial-gradient(circle at 76% 78%, rgba(233, 237, 201, 0.06), transparent 32%), linear-gradient(180deg, #434538 0%, #38392f 100%)'
-      : 'radial-gradient(circle at 14% 16%, rgba(212, 163, 115, 0.22), transparent 24%), radial-gradient(circle at 86% 12%, rgba(254, 250, 224, 0.72), transparent 22%), radial-gradient(circle at 78% 74%, rgba(204, 213, 174, 0.18), transparent 28%), linear-gradient(180deg, #fffdf2 0%, #faedcd 100%)'
-    : dark
-      ? 'radial-gradient(circle at 14% 18%, rgba(215, 38, 61, 0.28), transparent 24%), radial-gradient(circle at 84% 14%, rgba(76, 118, 168, 0.22), transparent 26%), radial-gradient(circle at 74% 76%, rgba(215, 38, 61, 0.16), transparent 24%), linear-gradient(180deg, #072038 0%, #02182B 100%)'
+  const backgroundImage = dark ? 'radial-gradient(circle at 14% 18%, rgba(215, 38, 61, 0.28), transparent 24%), radial-gradient(circle at 84% 14%, rgba(76, 118, 168, 0.22), transparent 26%), radial-gradient(circle at 74% 76%, rgba(215, 38, 61, 0.16), transparent 24%), linear-gradient(180deg, #072038 0%, #02182B 100%)'
       : 'radial-gradient(circle at 12% 16%, rgba(0, 105, 137, 0.16), transparent 24%), radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.72), transparent 20%), radial-gradient(circle at 76% 74%, rgba(0, 105, 137, 0.10), transparent 26%), linear-gradient(180deg, #f6f8fa 0%, #eaebed 100%)'
 
   const activePortfolio = route.kind === 'portfolio' ? route.portfolio : 'maximilian'
@@ -146,21 +124,14 @@ export default function App() {
     return <HomeLanding dark={dark} toggleDark={() => setDark((value) => !value)} navigateToPortfolio={navigateToPortfolio} />
   }
 
-  const mainContent = (() => {
-    if (route.kind === 'legal') {
-      return <LegalPage theme={theme} page={route.page} />
-    }
-
-    return (
-      <>
-        <JantjeHero theme={theme} navigateToSection={navigateToSection} />
-        <JantjeAbout theme={theme} />
-        <JantjeInterests theme={theme} />
-        <JantjeProjects theme={theme} />
-        <JantjeContact theme={theme} />
-      </>
-    )
-  })()
+  if (route.kind === 'portfolio') {
+    return <JantjePortfolio
+      dark={dark}
+      toggleDark={() => setDark((value) => !value)}
+      section={route.section}
+      navigateToSection={navigateToSection}
+    />
+  }
 
   return (
     <div
@@ -181,7 +152,7 @@ export default function App() {
         route={route}
       />
       <main id="main-content">
-        {mainContent}
+        <LegalPage theme={theme} page={route.page} />
       </main>
       <SiteFooter theme={theme} navigateToRoute={navigateToRoute} />
     </div>

@@ -1,0 +1,51 @@
+.maxi-page.jantje-page {
+  --maxi-bg: #211831;
+  --maxi-panel: #352447;
+  --maxi-fg: #f7effc;
+  --maxi-muted: #decfeb;
+  --maxi-accent: #e3c6ff;
+  --maxi-on-accent: #211831;
+  --maxi-line: #635078;
+  --maxi-hover: #45315e;
+  --maxi-navbar: #211831;
+  --maxi-shadow: #10091c65;
+}
+.maxi-page.jantje-page[data-theme="dark"] {
+  background-image: radial-gradient(ellipse 42rem 30rem at 82% 12rem, #9461c84a, transparent 80%);
+}
+.maxi-page.jantje-page[data-theme="light"] {
+  --maxi-bg: #f4eff8;
+  --maxi-panel: #fdfaff;
+  --maxi-fg: #302741;
+  --maxi-muted: #564963;
+  --maxi-accent: #705294;
+  --maxi-on-accent: #ffffff;
+  --maxi-line: #d3c6df;
+  --maxi-hover: #ece1f4;
+  --maxi-navbar: #f4eff8;
+  --maxi-shadow: #3027411c;
+}
+
+.jantje-hero { grid-template-columns: minmax(0, 1fr) minmax(234px, 382px); }
+.jantje-portrait .maxi-portrait-inner { aspect-ratio: 4 / 5; background: var(--maxi-panel); }
+.jantje-portrait img { object-fit: cover; object-position: center 32%; }
+.jantje-dogs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.jantje-dogs figure { margin: 0; overflow: hidden; border: 1px solid var(--maxi-line); border-radius: 13px; background: var(--maxi-panel); }
+.jantje-dogs img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--maxi-hover); }
+.jantje-dogs figcaption { padding: 11px 15px; font-size: 15px; font-weight: 800; }
+.jantje-project { display: grid; grid-template-columns: clamp(68px, 22%, 236px) minmax(0, 1fr); }
+.jantje-project-mark { display: grid; place-content: center; grid-auto-flow: column; min-height: 100%; padding: 12px; background: var(--maxi-hover); color: var(--maxi-fg); font: 800 clamp(36px, 8vw, 88px)/1 var(--maxi-sans); letter-spacing: -.08em; }
+.jantje-project-mark span { color: var(--maxi-accent); }
+.jantje-project .maxi-project-body { padding: clamp(14px, 3vw, 30px); padding-bottom: 12px; }
+.jantje-project .maxi-project-description { margin-bottom: 4px; }
+@media (max-width: 760px) {
+  .jantje-hero { grid-template-columns: minmax(0, 1fr) minmax(185px, .75fr); }
+}
+@media (max-width: 550px) {
+  .jantje-hero { grid-template-columns: minmax(0, 1fr); }
+  .jantje-portrait { width: min(100%, 355px); }
+  .jantje-portrait .maxi-portrait-inner { aspect-ratio: 1 / 1.12; }
+  .jantje-dogs { gap: 6px; }
+  .jantje-dogs figure { border-radius: 8px; }
+  .jantje-dogs figcaption { padding: 8px; font-size: 13px; }
+}

@@ -111,7 +111,7 @@ export default function MaximilianPortfolio({ dark, toggleDark, section, navigat
   }
 
   return (
-    <div className="maxi-page" data-theme={dark ? 'dark' : 'light'}>
+    <div className="maxi-page maximilian-page" data-theme={dark ? 'dark' : 'light'}>
       <a className="skip-link" href="#main-content">Zum Inhalt springen</a>
       <header className="maxi-header">
         <nav className="maxi-shell maxi-nav" aria-label="Portfolio-Navigation">

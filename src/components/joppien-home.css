@@ -1,3 +1,31 @@
+.maxi-page.joppien-home {
+  --maxi-bg: #181f3b;
+  --maxi-panel: #252f54;
+  --maxi-fg: #f4f2ee;
+  --maxi-muted: #c8d2f3;
+  --maxi-accent: #b5c6ff;
+  --maxi-on-accent: #181f3b;
+  --maxi-line: #4a5e92;
+  --maxi-hover: #303e69;
+  --maxi-navbar: #181f3b;
+  --maxi-shadow: #0b102b60;
+}
+.maxi-page.joppien-home[data-theme="dark"] {
+  background-image: radial-gradient(ellipse 42rem 30rem at 82% 12rem, #526ed542, transparent 80%);
+}
+.maxi-page.joppien-home[data-theme="light"] {
+  --maxi-bg: #f4f2ee;
+  --maxi-panel: #fffcfa;
+  --maxi-fg: #25272c;
+  --maxi-muted: #505462;
+  --maxi-accent: #626f9d;
+  --maxi-on-accent: #ffffff;
+  --maxi-line: #c9c9d2;
+  --maxi-hover: #e8eaf2;
+  --maxi-navbar: #f4f2ee;
+  --maxi-shadow: #25272c18;
+}
+
 .joppien-home-nav { min-height: 72px; display: grid; align-items: center; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px; }
 .joppien-home-hero { grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); gap: clamp(24px, 5.1vw, 72px); }
 .joppien-home-hero h1 { font-size: clamp(47px, 6.35vw, 95px); letter-spacing: -.075em; }
@@ -9,8 +37,10 @@
 .joppien-profile-grid, .joppien-dog-grid { display: grid; gap: 16px; }
 .joppien-profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .joppien-profile-card { --joppien-card-accent: var(--maxi-accent); display: flex; flex-direction: column; align-items: start; border: 1px solid var(--maxi-line); border-top: 2px solid var(--joppien-card-accent); border-radius: 11px; background: var(--maxi-panel); padding: clamp(17px, 3vw, 30px); min-height: 185px; }
-.joppien-profile-card--jantje { --joppien-card-accent: #d3ca99; }
-.joppien-home[data-theme="light"] .joppien-profile-card--jantje { --joppien-card-accent: #665735; }
+.joppien-profile-card--jantje { --joppien-card-accent: #d8c2f0; }
+.joppien-profile-card--maximilian { --joppien-card-accent: #d2e4f0; }
+.joppien-home[data-theme="light"] .joppien-profile-card--jantje { --joppien-card-accent: #705294; }
+.joppien-home[data-theme="light"] .joppien-profile-card--maximilian { --joppien-card-accent: #294d67; }
 .joppien-profile-card:hover { border-color: var(--joppien-card-accent); background: var(--maxi-hover); }
 .joppien-profile-card h3, .joppien-dog-card h3 { margin-block: 4px 7px; color: var(--maxi-fg); font-size: clamp(23px, 3vw, 34px); font-weight: 800; letter-spacing: -.045em; }
 .joppien-profile-card > p, .joppien-dog-card p { color: var(--maxi-muted); font-size: 15px; line-height: 1.6; }
