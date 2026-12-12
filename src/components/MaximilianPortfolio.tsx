@@ -189,6 +189,14 @@ export default function MaximilianPortfolio({ dark, toggleDark, section, navigat
                 <p className="maxi-outlook"><strong>Als Nächstes:</strong> Leadgenerierung und Auswertung mit Google Looker Studio.</p>
               </article>
 
+              <article className="maxi-current" aria-labelledby="maxi-transact-title">
+                <p className="maxi-kicker maxi-index">TRANSACT GMBH · AUG. 2023 BIS JAN. 2026</p>
+                <h3 id="maxi-transact-title">Ausbildung zum Fachinformatiker für Anwendungsentwicklung</h3>
+                <ul>
+                  <li><strong>Abschlussprojekt:</strong> Mit <strong>neo-kpi</strong> habe ich eine Erweiterung für Qlik Sense entwickelt. Sie zeigt eine Kennzahl samt Vergleichswert und Abweichung und erlaubt es, bei Bedarf in die zugrunde liegenden Daten einzusteigen.</li>
+                </ul>
+              </article>
+
               <h3 className="maxi-skills-heading">Kenntnisse &amp; Werkzeuge</h3>
               <dl className="maxi-stack">
                 <div><dt>Frontend &amp; Web</dt><dd>React · JavaScript · TypeScript · HTML5 · CSS</dd></div>
