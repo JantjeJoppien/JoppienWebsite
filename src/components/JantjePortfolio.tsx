@@ -79,13 +79,14 @@ export default function JantjePortfolio({ dark, toggleDark, section, navigateToS
             <div className="maxi-career">
               <h3 className="maxi-panel-heading">Beruf &amp; Studium</h3>
               <article className="maxi-current">
-                <p className="maxi-kicker maxi-index">BERUFSERFAHRUNG</p>
-                <h4>METRO.digital</h4>
-                <p className="maxi-lead">Düsseldorf</p>
+                <p className="maxi-kicker maxi-index">BERUFSERFAHRUNG &middot; SEIT 2019</p>
+                <h4>Tech Lead im Android-Team</h4>
+                <p className="maxi-lead">METRO.digital, Düsseldorf</p>
               </article>
               <article className="maxi-current">
                 <p className="maxi-kicker maxi-index">STUDIUM · 2019 BIS 2023</p>
                 <h4>FOM Hochschule</h4>
+                <p className="maxi-lead">Bachelor of Science &middot; Computer Science</p>
               </article>
             </div>
             <div className="maxi-skills">
