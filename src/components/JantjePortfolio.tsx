@@ -1,24 +1,14 @@
 import type { MouseEvent } from 'react'
 import portrait from '../assets/Jantje-Portfolio-Casual.webp'
-import luna from '../assets/Luna-Startseite.webp'
-import odin from '../assets/Odin-Startseite.webp'
-import happy from '../assets/Happy-Startseite.webp'
 import { getPortfolioPath, type SectionKey } from '../siteRouting'
 import './maximilian-portfolio.css'
 import './jantje-portfolio.css'
 
 const navigation = [
   ['about', 'Über mich'],
-  ['interests', 'Privat'],
   ['projects', 'Projekte'],
   ['contact', 'Kontakt'],
 ] as const
-
-const dogs = [
-  { name: 'Luna', image: luna },
-  { name: 'Odin', image: odin },
-  { name: 'Happy', image: happy },
-]
 
 type Props = {
   dark: boolean
@@ -67,7 +57,7 @@ export default function JantjePortfolio({ dark, toggleDark, section, navigateToS
           <div>
             <p className="maxi-kicker"><span className="maxi-pip" /> PERSÖNLICHE SEITE</p>
             <h1 id="jantje-title">Jantje<br />Joppien<span>.</span></h1>
-            <p className="maxi-lead">Willkommen auf meiner Seite. Hier findest du unser gemeinsames Webprojekt, unsere drei Hunde und meine Kontaktdaten.</p>
+            <p className="maxi-lead">Ich arbeite bei METRO.digital in Düsseldorf. Hier findest du meinen beruflichen Hintergrund und unser gemeinsames Webprojekt.</p>
             <div className="maxi-actions">
               <a className="maxi-button maxi-button--primary" href={getPortfolioPath('jantje', 'about')} onClick={(event) => go(event, 'about')}>Über mich <Icon name="arrow" /></a>
               <a className="maxi-button maxi-button--text" href={getPortfolioPath('jantje', 'contact')} onClick={(event) => go(event, 'contact')}>Kontakt <Icon name="external" /></a>
@@ -84,28 +74,34 @@ export default function JantjePortfolio({ dark, toggleDark, section, navigateToS
         <section id="about" className="maxi-shell maxi-section" aria-labelledby="jantje-about-title">
           <div className="maxi-section-head maxi-about-intro">
             <div><p className="maxi-kicker maxi-index">01 / PROFIL</p><h2 id="jantje-about-title">Über mich<span>.</span></h2></div>
-            <p>Ich bin Jantje. Joppien.dev teile ich mit Maxi. Auf der gemeinsamen Startseite lernst du uns beide und unsere Hunde kennen.</p>
           </div>
-          <a className="maxi-button maxi-button--text" href="/">Zur gemeinsamen Startseite <Icon name="arrow" /></a>
-        </section>
-
-        <section id="interests" className="maxi-shell maxi-section" aria-labelledby="jantje-interests-title">
-          <div className="maxi-section-head">
-            <div><p className="maxi-kicker maxi-index">02 / PRIVAT</p><h2 id="jantje-interests-title">Unsere drei Hunde<span>.</span></h2></div>
-          </div>
-          <div className="jantje-dogs">
-            {dogs.map(({ name, image }) => (
-              <figure key={name}>
-                <img src={image} alt={name} width="1200" height="800" loading="lazy" decoding="async" />
-                <figcaption>{name}</figcaption>
-              </figure>
-            ))}
+          <div className="maxi-about-columns">
+            <div className="maxi-career">
+              <h3 className="maxi-panel-heading">Beruf &amp; Studium</h3>
+              <article className="maxi-current">
+                <p className="maxi-kicker maxi-index">BERUFSERFAHRUNG</p>
+                <h4>METRO.digital</h4>
+                <p className="maxi-lead">Düsseldorf</p>
+              </article>
+              <article className="maxi-current">
+                <p className="maxi-kicker maxi-index">STUDIUM · 2019 BIS 2023</p>
+                <h4>FOM Hochschule</h4>
+              </article>
+            </div>
+            <div className="maxi-skills">
+              <h3 className="maxi-panel-heading">Sprachen</h3>
+              <dl className="maxi-stack">
+                <div><dt>Deutsch</dt><dd>Muttersprachliches Niveau</dd></div>
+                <div><dt>Englisch</dt><dd>Verhandlungssicher</dd></div>
+              </dl>
+              <a className="maxi-project-link" href="https://www.linkedin.com/in/jantje-joppien-663356213/" target="_blank" rel="noopener noreferrer">Profil auf LinkedIn ansehen <Icon name="external" /></a>
+            </div>
           </div>
         </section>
 
         <section id="projects" className="maxi-shell maxi-section" aria-labelledby="jantje-projects-title">
           <div className="maxi-section-head">
-            <div><p className="maxi-kicker maxi-index">03 / WEB</p><h2 id="jantje-projects-title">Projekte<span>.</span></h2></div>
+            <div><p className="maxi-kicker maxi-index">02 / WEB</p><h2 id="jantje-projects-title">Projekte<span>.</span></h2></div>
           </div>
           <article className="maxi-project jantje-project">
             <div className="jantje-project-mark" aria-hidden="true">J<span>.</span></div>
@@ -120,7 +116,7 @@ export default function JantjePortfolio({ dark, toggleDark, section, navigateToS
 
         <section id="contact" className="maxi-shell maxi-section" aria-labelledby="jantje-contact-title">
           <div className="maxi-contact">
-            <div><p className="maxi-kicker maxi-index">04 / KONTAKT</p><h2 id="jantje-contact-title">Sag Hallo<span>.</span></h2><p>Du erreichst mich per E-Mail oder auf LinkedIn.</p></div>
+            <div><p className="maxi-kicker maxi-index">03 / KONTAKT</p><h2 id="jantje-contact-title">Sag Hallo<span>.</span></h2><p>Du erreichst mich per E-Mail oder auf LinkedIn.</p></div>
             <div className="maxi-contact-actions">
               <a className="maxi-button maxi-button--primary" href="mailto:jantje@joppien.dev"><Icon name="mail" /> E-Mail schreiben</a>
               <div>

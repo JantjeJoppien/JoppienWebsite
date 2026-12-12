@@ -29,10 +29,6 @@
 .jantje-hero { grid-template-columns: minmax(0, 1fr) minmax(234px, 382px); }
 .jantje-portrait .maxi-portrait-inner { aspect-ratio: 4 / 5; background: var(--maxi-panel); }
 .jantje-portrait img { object-fit: cover; object-position: center 32%; }
-.jantje-dogs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.jantje-dogs figure { margin: 0; overflow: hidden; border: 1px solid var(--maxi-line); border-radius: 13px; background: var(--maxi-panel); }
-.jantje-dogs img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--maxi-hover); }
-.jantje-dogs figcaption { padding: 11px 15px; font-size: 15px; font-weight: 800; }
 .jantje-project { display: grid; grid-template-columns: clamp(68px, 22%, 236px) minmax(0, 1fr); }
 .jantje-project-mark { display: grid; place-content: center; grid-auto-flow: column; min-height: 100%; padding: 12px; background: var(--maxi-hover); color: var(--maxi-fg); font: 800 clamp(36px, 8vw, 88px)/1 var(--maxi-sans); letter-spacing: -.08em; }
 .jantje-project-mark span { color: var(--maxi-accent); }
@@ -45,7 +41,4 @@
   .jantje-hero { grid-template-columns: minmax(0, 1fr); }
   .jantje-portrait { width: min(100%, 355px); }
   .jantje-portrait .maxi-portrait-inner { aspect-ratio: 1 / 1.12; }
-  .jantje-dogs { gap: 6px; }
-  .jantje-dogs figure { border-radius: 8px; }
-  .jantje-dogs figcaption { padding: 8px; font-size: 13px; }
 }

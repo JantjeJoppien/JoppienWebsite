@@ -44,7 +44,7 @@ export function getRouteFromPath(pathname: string): AppRoute {
     const section = (parts[1] ?? 'home') as SectionKey
 
     if (sectionOrder.includes(section)) {
-      return { kind: 'portfolio', portfolio, section }
+      return { kind: 'portfolio', portfolio, section: portfolio === 'jantje' && section === 'interests' ? 'about' : section }
     }
   }
 

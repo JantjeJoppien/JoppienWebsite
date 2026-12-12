@@ -1,3 +1,8 @@
+/* Keep shorter legal pages from jumping sideways when the scrollbar disappears. */
+html:has(.joppien-legal) { scrollbar-gutter: stable; }
+@supports not (scrollbar-gutter: stable) {
+  html:has(.joppien-legal) { overflow-y: scroll; }
+}
 .joppien-legal #main-content { min-height: 65vh; }
 .joppien-legal-article { max-width: 860px; padding-block: clamp(36px, 7vw, 88px) clamp(42px, 6vw, 78px); }
 .joppien-legal-heading { margin-bottom: clamp(18px, 3.6vw, 36px); }
