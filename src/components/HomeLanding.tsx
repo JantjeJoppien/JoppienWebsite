@@ -1,6 +1,7 @@
 import { useEffect, useState, type MouseEvent } from "react"
 import { getPortfolioPath, type PortfolioSlug } from "../siteRouting.ts"
-import photo from "../assets/JantjeMaxi-Paarfoto-Casual.webp"
+import maxiPortrait from "../assets/Maximilian.webp"
+import jantjePortrait from "../assets/Jantje-Portfolio-Casual.webp"
 import happy from "../assets/Happy-Startseite.webp"
 import luna from "../assets/Luna-Startseite.webp"
 import odin from "../assets/Odin-Startseite.webp"
@@ -64,7 +65,14 @@ export default function HomeLanding({ dark, toggleDark, navigateToPortfolio }: {
             <div className="maxi-actions"><a className="maxi-button maxi-button--primary" href="#profile">Profile ansehen <span aria-hidden="true">↓</span></a></div>
           </div>
           <figure className="maxi-portrait joppien-home-photo">
-            <img src={photo} alt="Jantje und Maxi vor einem hellen Hintergrund" width="1200" height="900" fetchPriority="high" />
+            <div className="joppien-duo">
+              <div className="joppien-duo__portrait joppien-duo__portrait--maxi">
+                <img src={maxiPortrait} alt="Porträt von Maxi" width="1122" height="1402" fetchPriority="high" />
+              </div>
+              <div className="joppien-duo__portrait joppien-duo__portrait--jantje">
+                <img src={jantjePortrait} alt="Porträt von Jantje" width="1086" height="1448" fetchPriority="high" />
+              </div>
+            </div>
             <figcaption className="joppien-home-count">
               <span className="joppien-home-number">{days.toLocaleString('de-DE')}</span>
               <span className="joppien-home-count-label"><strong>Tage verheiratet</strong><time dateTime="2025-05-05">Seit dem 5. Mai 2025</time></span>

@@ -51,12 +51,7 @@ main {
     linear-gradient(180deg, #0f172a 0%, #111827 52%, #0b1220 100%);
 }
 
-.home-landing__#root {
-  padding-inline: var(--site-safe-left) var(--site-safe-right);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-main {
+.home-landing__main {
   padding: 120px 24px 96px;
 }
 
@@ -974,12 +969,7 @@ button:focus-visible {
     align-items: flex-start;
   }
 
-  .home-landing__#root {
-  padding-inline: var(--site-safe-left) var(--site-safe-right);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-main {
+  .home-landing__main {
     padding-left: 24px;
     padding-right: 24px;
   }
@@ -1058,12 +1048,7 @@ main {
   }
 
 
-  .home-landing__#root {
-  padding-inline: var(--site-safe-left) var(--site-safe-right);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-main {
+  .home-landing__main {
     padding: 56px 16px 72px;
   }
 
