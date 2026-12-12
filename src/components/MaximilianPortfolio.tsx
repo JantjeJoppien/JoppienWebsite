@@ -173,14 +173,16 @@ export default function MaximilianPortfolio({ dark, toggleDark, section, navigat
         </section>
 
         <section id="about" className="maxi-shell maxi-section" aria-labelledby="maxi-about-title">
-          <div className="maxi-about">
+          <div className="maxi-section-head maxi-about-intro">
             <div><p className="maxi-kicker maxi-index">02 / PROFIL</p><h2 id="maxi-about-title">Über mich<span>.</span></h2></div>
-            <div className="maxi-about-copy">
-              <p>Ich bin Maxi, Fachinformatiker für Anwendungsentwicklung aus Erkelenz. In meiner Arbeit verbinde ich Softwareentwicklung mit Kundenkontakt: Ich kläre, was gebraucht wird, und entwickle daraus eine Lösung, die im Alltag funktioniert.</p>
-
+            <p>Ich bin Maxi, Fachinformatiker für Anwendungsentwicklung aus Erkelenz. In meiner Arbeit verbinde ich Softwareentwicklung mit Kundenkontakt: Ich kläre, was gebraucht wird, und entwickle daraus eine Lösung, die im Alltag funktioniert.</p>
+          </div>
+          <div className="maxi-about-columns">
+            <div className="maxi-career">
+              <h3 className="maxi-panel-heading">Beruf &amp; Ausbildung</h3>
               <article className="maxi-current" aria-labelledby="maxi-current-title">
                 <p className="maxi-kicker maxi-index">AKTUELL · CONSURIO AG</p>
-                <h3 id="maxi-current-title">Technical Solutions Engineer</h3>
+                <h4 id="maxi-current-title">Technical Solutions Engineer</h4>
                 <ul>
                   <li><strong>Entwicklung:</strong> Ich passe die Dialfire-Oberfläche an Kundenwünsche an, entwickle Schnittstellen und verbinde Systeme im Contact Center.</li>
                   <li><strong>Kunden &amp; Support:</strong> Ich kläre Anforderungen direkt mit Kunden, gehe technischen Problemen auf den Grund und dokumentiere die Lösungen.</li>
@@ -191,13 +193,14 @@ export default function MaximilianPortfolio({ dark, toggleDark, section, navigat
 
               <article className="maxi-current" aria-labelledby="maxi-transact-title">
                 <p className="maxi-kicker maxi-index">TRANSACT GMBH · AUG. 2023 BIS JAN. 2026</p>
-                <h3 id="maxi-transact-title">Ausbildung zum Fachinformatiker für Anwendungsentwicklung</h3>
+                <h4 id="maxi-transact-title">Ausbildung zum Fachinformatiker für Anwendungsentwicklung</h4>
                 <ul>
                   <li><strong>Abschlussprojekt:</strong> Mit <strong>neo-kpi</strong> habe ich eine Erweiterung für Qlik Sense entwickelt. Sie zeigt eine Kennzahl samt Vergleichswert und Abweichung und erlaubt es, bei Bedarf in die zugrunde liegenden Daten einzusteigen.</li>
                 </ul>
               </article>
-
-              <h3 className="maxi-skills-heading">Kenntnisse &amp; Werkzeuge</h3>
+            </div>
+            <div className="maxi-skills">
+              <h3 className="maxi-panel-heading">Kenntnisse &amp; Werkzeuge</h3>
               <dl className="maxi-stack">
                 <div><dt>Frontend &amp; Web</dt><dd>React · JavaScript · TypeScript · HTML5 · CSS</dd></div>
                 <div><dt>Schnittstellen</dt><dd>REST APIs · API-Integration · Systemintegration · Prozessautomatisierung</dd></div>
