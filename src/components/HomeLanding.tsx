@@ -1,189 +1,104 @@
-import { type PortfolioSlug } from "../siteRouting.ts";
-import jantjeMaxiImage from "../assets/JantjeMaxi.JPEG";
-import happyImage from "../assets/Happy.JPEG";
-import lunaImage from "../assets/Luna.jpg";
-import odinImage from "../assets/Odin.jpg";
-import CountUpNumber from "./CountUpNumber.tsx";
+import { useEffect, useState, type MouseEvent } from "react"
+import { getPortfolioPath, type PortfolioSlug } from "../siteRouting.ts"
+import photo from "../assets/JantjeMaxi.JPEG"
+import happy from "../assets/Happy.JPEG"
+import luna from "../assets/Luna.jpg"
+import odin from "../assets/Odin.jpg"
+import "./joppien-home.css"
 
-interface Theme {
-  dark: boolean
-  bg: string
-  surface: string
-  border: string
-  text: string
-  muted: string
-  accent: string
-  accentLight: string
+const profiles = [
+  { id: 'jantje', name: 'Jantje', text: 'Über mich, meine Interessen und die Projekte, an denen ich arbeite.' },
+  { id: 'maximilian', name: 'Maximilian', text: 'Frontend, Schnittstellen und eigene Web- und Android-Projekte.' },
+] as const
+const dogs = [
+  { name: 'Luna', image: luna, text: 'Hat ihren eigenen Kopf und schafft es trotzdem immer wieder, alle für sich zu gewinnen.' },
+  { name: 'Odin', image: odin, text: 'Der Ruhepol. Aufmerksam, gelassen und immer mit einem Auge dabei.' },
+  { name: 'Happy', image: happy, text: 'Immer gut drauf und bereit für Action. Hauptsache, es gibt etwas zu erleben.' },
+]
+const berlinDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' })
+function daysMarried() {
+  const civilToday = berlinDate.format(new Date())
+  return Math.max(0, Math.round((Date.parse(civilToday) - Date.UTC(2025, 4, 5)) / 86_400_000))
 }
 
-export default function HomeLanding({
-  theme,
-  navigateToPortfolio,
-}: {
-  theme: Theme
+export default function HomeLanding({ dark, toggleDark, navigateToPortfolio }: {
+  dark: boolean
+  toggleDark: () => void
   navigateToPortfolio: (portfolio: PortfolioSlug) => void
 }) {
-  function handlePortfolioClick(event: React.MouseEvent<HTMLAnchorElement>, portfolio: PortfolioSlug) {
-    if (
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    ) {
-      return
-    }
+  const [days, setDays] = useState(daysMarried)
 
+  useEffect(() => {
+    const interval = window.setInterval(() => setDays(daysMarried()), 60_000)
+    return () => window.clearInterval(interval)
+  }, [])
+
+  function go(event: MouseEvent<HTMLAnchorElement>, id: PortfolioSlug) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    navigateToPortfolio(portfolio)
+    navigateToPortfolio(id)
   }
 
-  const dogs = [
-    { name: 'Luna', image: lunaImage, text: 'Luna kann manchmal ganz schön nervig sein, aber genau das gehört zu ihr. Mit ihrer liebenswerten Art schafft sie es trotzdem immer wieder, alle für sich zu gewinnen.' },
-    { name: 'Odin', image: odinImage, text: 'Odin ist der Ruhepol der Bande. Er wirkt gelassen, aufmerksam und beschützend, als hätte er immer ein Auge darauf, dass alles in Ordnung ist.' },
-    { name: 'Happy', image: happyImage, text: 'Happy ist eigentlich immer gut drauf und bereit für Action. Hauptsache dabei sein, etwas erleben und mit voller Energie durchs Leben gehen.' },
-  ]
-
   return (
-    <div
-      className={`home-landing ${theme.dark ? 'home-landing--dark' : 'home-landing--light'}`}
-      style={{ minHeight: '100vh' }}
-    >
-      <div className="home-landing__main">
-        <section className="home-landing__hero" style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <div className="reveal-up" data-reveal>
-            <p style={{ color: theme.accent, fontSize: 13, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: 18 }}>
-              joppien.dev
-            </p>
-            <h1 style={{ fontSize: 'clamp(46px, 9vw, 92px)', lineHeight: 0.95, margin: 0, letterSpacing: '-0.05em', color: theme.text }}>
-              Zwei Menschen, drei Hunde und jede Menge Ideen.
-            </h1>
-            <p style={{ maxWidth: 640, fontSize: 19, lineHeight: 1.85, color: theme.muted, marginTop: 28 }}>
-              Jantje und Maximilian teilen sich nicht nur den Namen Joppien, sondern auch dieses Zuhause im Web.
-              Von hier aus geht es weiter zu ihren persönlichen Portfolios, Projekten und Geschichten.
-            </p>
+    <div className="maxi-page joppien-home" data-theme={dark ? 'dark' : 'light'}>
+      <a className="skip-link" href="#main-content">Zum Inhalt springen</a>
+      <header className="maxi-header">
+        <nav className="maxi-shell joppien-home-nav" aria-label="Hauptnavigation">
+          <a className="maxi-wordmark" href="/" aria-label="Joppien – Startseite"><span>Joppien<span>.</span></span></a>
+          <div className="maxi-nav-links">
+            {profiles.map(({ id, name }) => <a key={id} href={getPortfolioPath(id, 'home')} onClick={(event) => go(event, id)}>{name}</a>)}
           </div>
-
-          <aside
-            className="home-landing__photo-stack reveal-up reveal-delay-1"
-            data-reveal
-          >
-            <div
-            className="home-landing__photo-placeholder"
-            style={{
-              border: '1px solid ' + theme.border,
-              background: theme.dark ? 'rgba(11, 37, 61, 0.7)' : 'rgba(255, 255, 255, 0.76)',
-              color: theme.text,
-            }}
-          >
-            <img
-              className="home-landing__photo-frame home-landing__photo-frame--image"
-              src={jantjeMaxiImage}
-              alt="Jantje und Maximilian zusammen"
-            />
-            <p style={{ margin: '18px 0 0', color: theme.muted, lineHeight: 1.75 }}>
-              Zusammen unterwegs, zusammen im Leben und jetzt auch gemeinsam hier auf joppien.dev zu Hause.
-            </p>
-            </div>
-
-            <div
-              className="home-landing__countup-card"
-              style={{
-                border: '1px solid ' + theme.border,
-                background: theme.dark ? 'rgba(11, 37, 61, 0.68)' : 'rgba(255, 255, 255, 0.8)',
-              }}
-            >
-              <p style={{ color: theme.accent, fontSize: 14, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', margin: 0 }}>
-                05.05.2025
-              </p>
-              <div className="home-landing__countup-number" style={{ marginTop: 12 }}>
-                <CountUpNumber />
-              </div>
-              <p style={{ margin: '10px 0 0', color: theme.muted, fontSize: 15, lineHeight: 1.7 }}>
-                Tage verheiratet und immer noch absolute glücklich
-              </p>
-            </div>
-          </aside>
+          <button type="button" className="maxi-theme" onClick={toggleDark} aria-label={dark ? 'Helles Design einschalten' : 'Dunkles Design einschalten'}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {dark ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" /></> : <path d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z" />}
+            </svg>
+          </button>
+        </nav>
+      </header>
+      <main id="main-content" tabIndex={-1}>
+        <section className="maxi-shell maxi-hero joppien-home-hero" aria-labelledby="joppien-home-title">
+          <div>
+            <p className="maxi-kicker"><span className="maxi-pip" /> JOPPIEN.DE <span className="maxi-kicker-divider" /> UNSER ZUHAUSE IM WEB</p>
+            <h1 id="joppien-home-title">Zwei Menschen.<br />Drei Hunde<span>.</span></h1>
+            <p className="maxi-lead">Wir sind Jantje und Maximilian. Hier findest du unsere Portfolios, eigene Projekte und die drei Hunde, die bei uns den Ton angeben.</p>
+            <div className="maxi-actions"><a className="maxi-button maxi-button--primary" href="#profile">Profile ansehen <span aria-hidden="true">↓</span></a></div>
+          </div>
+          <figure className="maxi-portrait joppien-home-photo">
+            <img src={photo} alt="Jantje und Maximilian zusammen" fetchPriority="high" />
+            <figcaption className="joppien-home-count">
+              <span className="joppien-home-number">{days.toLocaleString('de-DE')}</span>
+              <span className="joppien-home-count-label"><strong>Tage verheiratet</strong><time dateTime="2025-05-05">Seit dem 5. Mai 2025</time></span>
+            </figcaption>
+          </figure>
         </section>
 
-        <section className="home-landing__grid" style={{ maxWidth: 1100, margin: '56px auto 0' }}>
-          {[
-            {
-              key: 'jantje' as const,
-              title: 'Jantje',
-              description: 'Ein eigener Bereich für persönliche Stationen, Projekte, Interessen und alles, was Jantje ausmacht.',
-            },
-            {
-              key: 'maximilian' as const,
-              title: 'Maximilian',
-              description: 'Das bestehende Portfolio zeigt bereits den Stil, die Projekte und die Themen, die Maximilian gerade beschaeftigen.',
-            },
-          ].map((entry) => (
-            <article
-              className="home-landing__card reveal-up"
-              data-reveal
-              key={entry.key}
-              style={{
-                padding: 30,
-                borderRadius: 28,
-                border: '1px solid ' + theme.border,
-                background: theme.dark ? 'rgba(11, 37, 61, 0.74)' : 'rgba(255, 255, 255, 0.78)',
-                boxShadow: theme.dark ? '0 24px 60px rgba(0, 0, 0, 0.26)' : '0 24px 60px rgba(18, 53, 71, 0.08)',
-              }}
-            >
-              <h2 style={{ margin: 0, fontSize: 34, lineHeight: 1, color: theme.text }}>{entry.title}</h2>
-              <p style={{ color: theme.muted, fontSize: 16, lineHeight: 1.8, margin: '16px 0 28px' }}>{entry.description}</p>
-              <a
-                href={`/${entry.key}/`}
-                onClick={(event) => handlePortfolioClick(event, entry.key)}
-                style={{
-                  display: 'inline-flex',
-                  padding: '13px 22px',
-                  borderRadius: 999,
-                  background: theme.accent,
-                  color: '#fff',
-                  fontWeight: 700,
-                }}
-              >
-                Bereich ansehen
+        <section id="profile" className="maxi-shell maxi-section" aria-labelledby="joppien-profiles-title">
+          <div className="maxi-section-head"><div><p className="maxi-kicker maxi-index">01 / PORTFOLIOS</p><h2 id="joppien-profiles-title">Unsere Profile<span>.</span></h2></div></div>
+          <div className="joppien-profile-grid">
+            {profiles.map(({ id, name, text }) => (
+              <a key={id} href={getPortfolioPath(id, 'home')} onClick={(event) => go(event, id)}
+                className={'joppien-profile-card joppien-profile-card--' + id}>
+                <span className="maxi-kicker">PERSÖNLICHES PROFIL</span><h3>{name}</h3><p>{text}</p>
+                <span className="joppien-profile-link">Zum Profil <span aria-hidden="true">→</span></span>
               </a>
-            </article>
-          ))}
-        </section>
-
-        <section className="home-landing__dogs" style={{ maxWidth: 1100, margin: '72px auto 0' }}>
-          <div className="reveal-up" data-reveal style={{ maxWidth: 720 }}>
-            <p style={{ color: theme.accent, fontSize: 13, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: 14 }}>
-              Family Crew
-            </p>
-            <h2 style={{ margin: 0, fontSize: 'clamp(34px, 5vw, 58px)', lineHeight: 1, letterSpacing: '-0.04em', color: theme.text }}>
-              Luna, Odin und Happy gehören natürlich dazu.
-            </h2>
-            <p style={{ color: theme.muted, fontSize: 18, lineHeight: 1.85, marginTop: 22 }}>
-              Drei Hunde, drei völlig eigene Charaktere und ein fester Teil ihres gemeinsamen Alltags. Deshalb bekommen Luna, Odin und Happy hier ganz bewusst ihren eigenen Platz.
-            </p>
-          </div>
-
-          <div className="home-landing__dogs-grid">
-            {dogs.map((dog) => (
-              <article
-                key={dog.name}
-                className="home-landing__dog-card reveal-up"
-                data-reveal
-                style={{
-                  border: '1px solid ' + theme.border,
-                  background: theme.dark ? 'rgba(11, 37, 61, 0.68)' : 'rgba(255, 255, 255, 0.8)',
-                }}
-              >
-                <img className="home-landing__dog-image" src={dog.image} alt={dog.name} />
-                <h3 style={{ margin: '22px 0 10px', color: theme.text, fontSize: 28 }}>{dog.name}</h3>
-                <p style={{ margin: 0, color: theme.muted, lineHeight: 1.8 }}>{dog.text}</p>
-              </article>
             ))}
           </div>
         </section>
-      </div>
 
+        <section id="familie" className="maxi-shell maxi-section" aria-labelledby="joppien-dogs-title">
+          <div className="maxi-section-head"><div><p className="maxi-kicker maxi-index">02 / FAMILIE</p><h2 id="joppien-dogs-title">Das Rudel<span>.</span></h2></div></div>
+          <div className="joppien-dog-grid">
+            {dogs.map((dog) => <article className="joppien-dog-card" key={dog.name}>
+              <img src={dog.image} alt={dog.name} loading="lazy" decoding="async" />
+              <div><h3>{dog.name}</h3><p>{dog.text}</p></div>
+            </article>)}
+          </div>
+        </section>
+      </main>
+      <footer className="maxi-shell maxi-footer">
+        <a href="/" aria-label="Joppien – Startseite">Joppien.dev</a>
+        <nav aria-label="Rechtliches"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/cookies">Cookies</a></nav>
+      </footer>
     </div>
   )
 }

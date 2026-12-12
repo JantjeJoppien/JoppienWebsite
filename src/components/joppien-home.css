@@ -1,0 +1,39 @@
+.joppien-home-nav { min-height: 72px; display: grid; align-items: center; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px; }
+.joppien-home-hero { grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); gap: clamp(24px, 5.1vw, 72px); }
+.joppien-home-hero h1 { font-size: clamp(47px, 6.35vw, 95px); letter-spacing: -.075em; }
+.joppien-home-photo > img { display: block; width: 100%; aspect-ratio: 1.42; height: auto; object-fit: cover; object-position: center 42%; border-radius: 9px; }
+.joppien-home-photo .joppien-home-count { padding: 12px 7px 3px; justify-content: start; align-items: center; gap: 12px; }
+.joppien-home-count .joppien-home-number { color: var(--maxi-accent); font-size: clamp(26px, 4vw, 43px); font-weight: 760; line-height: 1; letter-spacing: -.08em; }
+.joppien-home-count .joppien-home-count-label { display: grid; gap: 2px; font-family: var(--maxi-sans); font-size: 13px; letter-spacing: 0; }
+.joppien-home-count-label strong { color: var(--maxi-fg); }
+.joppien-profile-grid, .joppien-dog-grid { display: grid; gap: 16px; }
+.joppien-profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.joppien-profile-card { --joppien-card-accent: var(--maxi-accent); display: flex; flex-direction: column; align-items: start; border: 1px solid var(--maxi-line); border-top: 2px solid var(--joppien-card-accent); border-radius: 11px; background: var(--maxi-panel); padding: clamp(17px, 3vw, 30px); min-height: 185px; }
+.joppien-profile-card--jantje { --joppien-card-accent: #d3ca99; }
+.joppien-home[data-theme="light"] .joppien-profile-card--jantje { --joppien-card-accent: #665735; }
+.joppien-profile-card:hover { border-color: var(--joppien-card-accent); background: var(--maxi-hover); }
+.joppien-profile-card h3, .joppien-dog-card h3 { margin-block: 4px 7px; color: var(--maxi-fg); font-size: clamp(23px, 3vw, 34px); font-weight: 800; letter-spacing: -.045em; }
+.joppien-profile-card > p, .joppien-dog-card p { color: var(--maxi-muted); font-size: 15px; line-height: 1.6; }
+.joppien-profile-link { margin-top: auto; min-height: 40px; padding-top: 11px; display: inline-flex; gap: 8px; align-items: center; color: var(--joppien-card-accent); font-size: 14px; font-weight: 800; }
+.joppien-dog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.joppien-dog-card { overflow: hidden; border: 1px solid var(--maxi-line); border-radius: 11px; background: var(--maxi-panel); }
+.joppien-dog-card > img { display: block; width: 100%; height: auto; aspect-ratio: 1.46; object-fit: cover; object-position: center 34%; }
+.joppien-dog-card > div { padding: 13px 15px 19px; }
+.joppien-dog-card h3 { font-size: 23px; }
+@media (prefers-reduced-motion: reduce) {
+  html:has(.joppien-home) { scroll-behavior: auto; }
+}
+@media (max-width: 750px) {
+  .joppien-home-hero { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .joppien-home-hero h1 { font-size: clamp(46px, 10.1vw, 72px); }
+  .joppien-home-photo { width: min(100%, 500px); }
+}
+@media (max-width: 560px) {
+  .joppien-home-nav { min-height: 64px; grid-template-columns: auto minmax(0, 1fr) 44px; gap: 8px; }
+  .joppien-home-nav .maxi-nav-links { gap: clamp(7px, 2.4vw, 13px); justify-content: center; }
+  .joppien-home-nav .maxi-nav-links a { font-size: clamp(12px, 3.2vw, 14px); }
+  .joppien-home-hero { padding-block: 35px 36px; }
+  .joppien-home-hero h1 { font-size: clamp(38px, 9.7vw, 53px); }
+  .joppien-profile-grid, .joppien-dog-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .joppien-profile-card { min-height: 0; }
+}

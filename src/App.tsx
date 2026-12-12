@@ -142,16 +142,11 @@ export default function App() {
     />
   }
 
-  const mainContent = (() => {
-    if (route.kind === 'home') {
-      return (
-        <HomeLanding
-          theme={theme}
-          navigateToPortfolio={navigateToPortfolio}
-        />
-      )
-    }
+  if (route.kind === 'home') {
+    return <HomeLanding dark={dark} toggleDark={() => setDark((value) => !value)} navigateToPortfolio={navigateToPortfolio} />
+  }
 
+  const mainContent = (() => {
     if (route.kind === 'legal') {
       return <LegalPage theme={theme} page={route.page} />
     }
