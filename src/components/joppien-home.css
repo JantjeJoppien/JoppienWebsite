@@ -26,14 +26,16 @@
   --maxi-shadow: #25272c18;
 }
 
-.joppien-home-hero { grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); gap: clamp(24px, 5.1vw, 72px); }
-.joppien-home-hero h1 { font-size: clamp(47px, 6.35vw, 95px); letter-spacing: -.075em; }
-.joppien-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); aspect-ratio: 4 / 3; overflow: hidden; border-radius: 9px; }
-.joppien-duo__portrait { min-width: 0; min-height: 0; position: relative; overflow: hidden; }
-.joppien-duo__portrait--maxi { background: linear-gradient(150deg, #d3dae4, #b6c3d6); }
-.joppien-duo__portrait--jantje { background: #c4b8cb; border-inline-start: 1px solid #f4eff866; }
-.joppien-home .joppien-duo img { display: block; position: absolute; inset: auto 0 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.joppien-home .joppien-duo__portrait--maxi img { height: 94%; }
+.joppien-home .joppien-home-hero { grid-template-columns: minmax(0, 1fr) minmax(0, min(39%, 445px)); gap: clamp(24px, 4vw, 58px); }
+.joppien-home .joppien-home-hero h1 { font-size: clamp(44px, 6.25vw, 88px); letter-spacing: -.075em; }
+.joppien-home .joppien-pair-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 9px;
+}
 .joppien-home-photo .joppien-home-count { padding: 12px 7px 3px; justify-content: start; align-items: center; gap: 12px; }
 .joppien-home-count .joppien-home-number { color: var(--maxi-accent); font-size: clamp(26px, 4vw, 43px); font-weight: 760; line-height: 1; letter-spacing: -.08em; }
 .joppien-home-count .joppien-home-count-label { display: grid; gap: 2px; font-family: var(--maxi-sans); font-size: 13px; letter-spacing: 0; }
@@ -58,13 +60,17 @@
   html:has(.joppien-home) { scroll-behavior: auto; }
 }
 @media (max-width: 750px) {
-  .joppien-home-hero { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .joppien-home-hero h1 { font-size: clamp(46px, 10.1vw, 72px); }
-  .joppien-home-photo { width: min(100%, 500px); }
+  .joppien-home .joppien-home-hero { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .joppien-home .joppien-home-hero h1 { font-size: clamp(46px, 10.1vw, 72px); }
+  .joppien-home .joppien-home-photo { width: min(100%, 560px); }
 }
 @media (max-width: 560px) {
-  .joppien-home-hero { padding-block: 35px 36px; }
-  .joppien-home-hero h1 { font-size: clamp(38px, 9.7vw, 53px); }
+  .joppien-home .joppien-home-hero { padding-block: 35px 36px; }
+  .joppien-home .joppien-home-hero h1 { font-size: clamp(38px, 9.7vw, 53px); }
   .joppien-profile-grid, .joppien-dog-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
   .joppien-profile-card { min-height: 0; }
+}
+
+@media (max-width: 550px) {
+  .joppien-home .maxi-nav-links { justify-content: center; gap: clamp(22px, 7vw, 32px); }
 }

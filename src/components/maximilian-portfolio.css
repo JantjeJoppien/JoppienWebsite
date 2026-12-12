@@ -233,3 +233,8 @@
   .maxi-about-intro > p { align-self: start; }
   .maxi-about-columns { gap: 22px; }
 }
+
+@media (max-width: 550px) {
+  .maximilian-page .maxi-portrait-inner { aspect-ratio: 1 / 1.12; }
+  .maximilian-page .maxi-portrait img { object-position: center 12%; }
+}
