@@ -61,7 +61,7 @@
 .maxi-page a, .maxi-page button { transition: none; }
 .maxi-page :focus-visible { outline: 2px solid var(--maxi-accent); outline-offset: 4px; }
 .maxi-page #main-content:focus { outline: none; }
-.maxi-page [id] { scroll-margin-top: 114px; }
+.maxi-page [id] { scroll-margin-top: calc(114px + var(--site-safe-top)); }
 .maxi-shell { width: min(1196px, calc(100% - 104px)); margin-inline: auto; }
 .maxi-header {
   position: sticky;
@@ -69,7 +69,7 @@
   z-index: 20;
   background: var(--maxi-navbar);
   border-bottom: 1px solid var(--maxi-line);
-  backdrop-filter: blur(14px);
+  padding-top: var(--site-safe-top);
 }
 .maxi-nav { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 20px; min-height: 72px; }
 .maxi-wordmark { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; font-size: 20px; font-weight: 800; letter-spacing: -.045em; white-space: nowrap; }
@@ -193,7 +193,7 @@
   .maxi-theme { grid-column: 2; grid-row: 1; }
   .maxi-nav-links { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 6px; }
   .maxi-nav-links a { font-size: clamp(12px, 3.35vw, 14px); }
-  .maxi-page [id] { scroll-margin-top: 112px; }
+  .maxi-page [id] { scroll-margin-top: calc(112px + var(--site-safe-top)); }
   .maxi-hero { grid-template-columns: minmax(0,1fr); gap: 24px; padding-block: 36px 39px; }
   .maxi-hero::before { mask-image: radial-gradient(ellipse at 82% 43%, black, transparent 70%); }
   .maxi-hero h1 { font-size: clamp(52px, 13.95vw, 80px); margin-block: 13px 15px; }

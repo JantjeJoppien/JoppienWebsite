@@ -66,9 +66,9 @@ export default function Navbar({ theme, toggleDark, navigateToPortfolio, navigat
   return (
     <nav className="site-navbar" aria-label="Hauptnavigation" style={{
       position: 'fixed',
-      top: 0,
-      left: 0,
-      right: 0,
+      top: 'var(--site-safe-top)',
+      left: 'var(--site-safe-left)',
+      right: 'var(--site-safe-right)',
       zIndex: 50,
       display: 'flex',
       justifyContent: 'space-between',

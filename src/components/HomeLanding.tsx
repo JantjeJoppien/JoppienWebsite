@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react"
 import { getPortfolioPath, type PortfolioSlug } from "../siteRouting.ts"
-import photo from "../assets/JantjeMaxi-Startseite.webp"
+import photo from "../assets/JantjeMaxi-Paarfoto-Casual.webp"
 import happy from "../assets/Happy-Startseite.webp"
 import luna from "../assets/Luna-Startseite.webp"
 import odin from "../assets/Odin-Startseite.webp"
@@ -43,7 +43,7 @@ export default function HomeLanding({ dark, toggleDark, navigateToPortfolio }: {
     <div className="maxi-page joppien-home" data-theme={dark ? 'dark' : 'light'}>
       <a className="skip-link" href="#main-content">Zum Inhalt springen</a>
       <header className="maxi-header">
-        <nav className="maxi-shell joppien-home-nav" aria-label="Hauptnavigation">
+        <nav className="maxi-shell maxi-nav" aria-label="Hauptnavigation">
           <a className="maxi-wordmark" href="/" aria-label="Joppien – Startseite"><span>Joppien<span>.</span></span></a>
           <div className="maxi-nav-links">
             {profiles.map(({ id, name }) => <a key={id} href={getPortfolioPath(id, 'home')} onClick={(event) => go(event, id)}>{name}</a>)}
@@ -64,7 +64,7 @@ export default function HomeLanding({ dark, toggleDark, navigateToPortfolio }: {
             <div className="maxi-actions"><a className="maxi-button maxi-button--primary" href="#profile">Profile ansehen <span aria-hidden="true">↓</span></a></div>
           </div>
           <figure className="maxi-portrait joppien-home-photo">
-            <img src={photo} alt="Illustration von Maxi und Jantje" width="1200" height="900" fetchPriority="high" />
+            <img src={photo} alt="Jantje und Maxi vor einem hellen Hintergrund" width="1200" height="900" fetchPriority="high" />
             <figcaption className="joppien-home-count">
               <span className="joppien-home-number">{days.toLocaleString('de-DE')}</span>
               <span className="joppien-home-count-label"><strong>Tage verheiratet</strong><time dateTime="2025-05-05">Seit dem 5. Mai 2025</time></span>

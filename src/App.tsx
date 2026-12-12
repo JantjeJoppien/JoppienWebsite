@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import HomeLanding from "./components/HomeLanding.tsx";
 import Navbar from "./components/Navbar.tsx";
@@ -107,6 +107,13 @@ export default function App() {
 
   const backgroundImage = dark ? 'radial-gradient(circle at 14% 18%, rgba(215, 38, 61, 0.28), transparent 24%), radial-gradient(circle at 84% 14%, rgba(76, 118, 168, 0.22), transparent 26%), radial-gradient(circle at 74% 76%, rgba(215, 38, 61, 0.16), transparent 24%), linear-gradient(180deg, #072038 0%, #02182B 100%)'
       : 'radial-gradient(circle at 12% 16%, rgba(0, 105, 137, 0.16), transparent 24%), radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.72), transparent 20%), radial-gradient(circle at 76% 74%, rgba(0, 105, 137, 0.10), transparent 26%), linear-gradient(180deg, #f6f8fa 0%, #eaebed 100%)'
+
+  useLayoutEffect(() => {
+    const header = document.querySelector('.maxi-header')
+    const color = header ? getComputedStyle(header).backgroundColor : theme.bg
+    document.documentElement.style.setProperty('--site-browser-color', color)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color)
+  }, [route, dark, theme.bg])
 
   const activePortfolio = route.kind === 'portfolio' ? route.portfolio : 'maximilian'
   const navigateToSection = createSectionNavigator(activePortfolio)
