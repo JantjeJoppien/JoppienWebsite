@@ -134,8 +134,8 @@ export default function MaximilianPortfolio({ dark, toggleDark, section, navigat
           <div className="maxi-hero-copy">
             <p className="maxi-kicker"><span className="maxi-pip" /> PORTFOLIO <span className="maxi-kicker-divider" /> ERKELENZ, DE</p>
             <h1 id="maxi-title">Maximilian<br />Joppien<span>.</span></h1>
-            <p className="maxi-role">Softwareentwickler für Web &amp; Android.</p>
-            <p className="maxi-lead">Ich baue gern Oberflächen, die man ohne Anleitung versteht. Hier sind ein paar Apps und Spiele, an denen ich genau das ausprobiert habe.</p>
+            <p className="maxi-role">Technical Solutions Engineer</p>
+            <p className="maxi-lead">Bei der Consurio AG entwickle ich Frontends und Schnittstellen für Dialfire. Ich kläre Kundenanforderungen, setze sie um und helfe weiter, wenn es im Betrieb hakt.</p>
             <div className="maxi-actions">
               <a className="maxi-button maxi-button--primary" href={getPortfolioPath('maximilian', 'projects')} onClick={(event) => go(event, 'projects')}>Projekte ansehen <Icon name="arrow" /></a>
               <a className="maxi-button maxi-button--text" href={getPortfolioPath('maximilian', 'contact')} onClick={(event) => go(event, 'contact')}>Kontakt <Icon name="external" /></a>
@@ -176,12 +176,27 @@ export default function MaximilianPortfolio({ dark, toggleDark, section, navigat
           <div className="maxi-about">
             <div><p className="maxi-kicker maxi-index">02 / PROFIL</p><h2 id="maxi-about-title">Über mich<span>.</span></h2></div>
             <div className="maxi-about-copy">
-              <p>Ich bin Maxi, Fachinformatiker für Anwendungsentwicklung aus Erkelenz. Am liebsten arbeite ich dort, wo Design und Code zusammenkommen: an Interfaces, die sich gut anfühlen und sich später noch gut pflegen lassen.</p>
+              <p>Ich bin Maxi, Fachinformatiker für Anwendungsentwicklung aus Erkelenz. In meiner Arbeit verbinde ich Softwareentwicklung mit Kundenkontakt: Ich kläre, was gebraucht wird, und entwickle daraus eine Lösung, die im Alltag funktioniert.</p>
+
+              <article className="maxi-current" aria-labelledby="maxi-current-title">
+                <p className="maxi-kicker maxi-index">AKTUELL · CONSURIO AG</p>
+                <h3 id="maxi-current-title">Technical Solutions Engineer</h3>
+                <ul>
+                  <li><strong>Entwicklung:</strong> Ich passe die Dialfire-Oberfläche an Kundenwünsche an, entwickle Schnittstellen und verbinde Systeme im Contact Center.</li>
+                  <li><strong>Kunden &amp; Support:</strong> Ich kläre Anforderungen direkt mit Kunden, gehe technischen Problemen auf den Grund und dokumentiere die Lösungen.</li>
+                  <li><strong>Digitale Themen:</strong> Ich übernehme SEO und GEO und betreue Keeper für das Passwortmanagement.</li>
+                </ul>
+                <p className="maxi-outlook"><strong>Als Nächstes:</strong> Leadgenerierung und Auswertung mit Google Looker Studio.</p>
+              </article>
+
+              <h3 className="maxi-skills-heading">Kenntnisse &amp; Werkzeuge</h3>
               <dl className="maxi-stack">
-                <div><dt>Frontend</dt><dd>React · TypeScript</dd></div>
-                <div><dt>Backend</dt><dd>FastAPI · Laravel</dd></div>
-                <div><dt>Mobile</dt><dd>Kotlin · Android</dd></div>
-                <div><dt>Sprachen</dt><dd>Deutsch · Englisch</dd></div>
+                <div><dt>Frontend &amp; Web</dt><dd>React · JavaScript · TypeScript · HTML5 · CSS</dd></div>
+                <div><dt>Schnittstellen</dt><dd>REST APIs · API-Integration · Systemintegration · Prozessautomatisierung</dd></div>
+                <div><dt>Beratung &amp; Support</dt><dd>Requirements Engineering · Technical Consulting · CRM · Troubleshooting · Dokumentation</dd></div>
+                <div><dt>Contact Center</dt><dd>Dialfire · Contact-Center-Software · CTI</dd></div>
+                <div><dt>Marketing &amp; Sicherheit</dt><dd>SEO · GEO · Digital Marketing · Keeper</dd></div>
+                <div><dt>In Vorbereitung</dt><dd>Lead Generation · Data Analytics · BI · Google Looker Studio</dd></div>
               </dl>
             </div>
           </div>
